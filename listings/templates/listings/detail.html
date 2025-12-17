@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ property.title }}</title>
+    <style>
+        body {
+            font-family: Tahoma;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 30px;
+        }
+        h1 {
+            text-align: right;
+        }
+        .gallery img {
+            width: 250px;
+            height: 180px;
+            object-fit: cover;
+            margin: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>{{ property.title }}</h1>
+<p>{{ property.description }}</p>
+<p><strong>السعر:</strong> {{ property.price }} ريال</p>
+
+<hr>
+
+<h3>صور العقار</h3>
+
+<div class="gallery">
+
+    {% if property.main_image %}
+        <img src="{{ property.main_image.url }}">
+    {% endif %}
+
+    {% for img in property.images.all %}
+        <img src="{{ img.image.url }}">
+    {% empty %}
+        <p>لا توجد صور إضافية</p>
+    {% endfor %}
+
+</div>
+
+<br>
+<a href="/">⬅ الرجوع</a>
+
+</body>
+</html>
